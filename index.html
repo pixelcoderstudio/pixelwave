@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PixelWave | Independent Creative Studio</title>
+    <meta
+      name="description"
+      content="An independent creative studio shaping bold identities, expressive visuals, and unforgettable digital experiences."
+    />
+    <meta name="theme-color" content="#050509" />
+    <meta name="application-name" content="PixelWave" />
+    <meta name="apple-mobile-web-app-title" content="PixelWave" />
+    <meta name="author" content="PixelCoderStudio" />
+    <!-- Keep these public URLs root-relative on direct visits to nested routes. -->
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" sizes="16x16 32x32 48x48" vite-ignore />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" vite-ignore />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" vite-ignore />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" vite-ignore />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" vite-ignore />
+    <link rel="mask-icon" href="/mark.svg" color="#7957ff" vite-ignore />
+    <link rel="manifest" href="/site.webmanifest" vite-ignore />
+    <meta property="og:site_name" content="PixelWave" />
+    <meta property="og:title" content="PixelWave | Independent Creative Studio" />
+    <meta
+      property="og:description"
+      content="An independent creative studio shaping bold identities, expressive visuals, and unforgettable digital experiences."
+    />
+    <meta property="og:image" content="%VITE_SITE_ORIGIN%/pixelwave-share.jpg" vite-ignore />
+    <meta
+      property="og:image:alt"
+      content="PixelWave creative studio wordmark beside a violet portrait in a chrome visor"
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="%VITE_SITE_ORIGIN%/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="PixelWave | Independent Creative Studio" />
+    <meta
+      name="twitter:description"
+      content="An independent creative studio shaping bold identities, expressive visuals, and unforgettable digital experiences."
+    />
+    <meta name="twitter:image" content="%VITE_SITE_ORIGIN%/pixelwave-share.jpg" vite-ignore />
+    <meta
+      name="twitter:image:alt"
+      content="PixelWave creative studio wordmark beside a violet portrait in a chrome visor"
+    />
+    <style>
+      html { background-color: #050509; }
+    </style>
+    <script>
+      // Start just the home page portrait before the application bundle arrives.
+      if (location.pathname === '/') {
+        const portrait = document.createElement('link')
+        portrait.rel = 'preload'
+        portrait.as = 'image'
+        portrait.fetchPriority = 'high'
+        portrait.href = matchMedia('(max-width: 650px)').matches ? '/art/shift-sm.webp' : '/art/shift.webp'
+        document.head.append(portrait)
+      }
+    </script>
+  </head>
+  <body>
+    <noscript>
+      <p style="color:#f5f2ec;background:#050509;padding:2em;font:1.1rem/1.6 system-ui">
+        PixelWave | Independent Creative Studio<br />Please enable JavaScript to explore the studio and its work.
+      </p>
+    </noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

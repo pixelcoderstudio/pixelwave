@@ -1,0 +1,48 @@
+@import 'tailwindcss';
+@import './styles/base.css';
+@import './styles/navigation.css';
+@import './styles/home.css';
+@import './styles/cinema.css';
+@import './styles/work.css';
+@import './styles/gallery.css';
+@import './styles/services.css';
+@import './styles/studio.css';
+@import './styles/experiments.css';
+@import './styles/journal.css';
+@import './styles/forms.css';
+@import './styles/brief.css';
+@import './styles/playground.css';
+
+@theme {
+  --font-sans: 'Inter', Arial, sans-serif;
+  --font-display: 'Space Grotesk', Arial, sans-serif;
+  --color-midnight: #10101a;
+  --color-ivory: #f5f2ec;
+  --color-wave: #7957ff;
+  --color-digital: #55d8e8;
+  --color-coral: #ff705c;
+  --color-lilac: #d5cbff;
+}
+
+@font-face {
+  font-family: 'Space Grotesk';
+  font-display: swap;
+  font-weight: 300 700;
+  src: url('@fontsource-variable/space-grotesk/files/space-grotesk-latin-wght-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Inter';
+  font-display: swap;
+  font-weight: 100 900;
+  src: url('@fontsource-variable/inter/files/inter-latin-wght-normal.woff2') format('woff2');
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

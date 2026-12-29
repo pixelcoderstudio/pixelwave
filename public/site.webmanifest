@@ -1,0 +1,22 @@
+{
+  "id": "/",
+  "name": "PixelWave | Independent Creative Studio",
+  "short_name": "PixelWave",
+  "description": "An independent creative studio shaping bold identities, expressive visuals, and unforgettable digital experiences.",
+  "lang": "en",
+  "start_url": "/",
+  "scope": "/",
+  "display": "minimal-ui",
+  "background_color": "#050509",
+  "theme_color": "#050509",
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Selected Work", "url": "/work" },
+    { "name": "Interactive Playground", "url": "/playground" },
+    { "name": "Start a Project", "url": "/start-a-project" }
+  ]
+}

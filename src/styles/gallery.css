@@ -1,0 +1,127 @@
+.gallery-dialog[open] {
+  display: grid;
+  --row: clamp(84px, 11vh, 132px);
+  grid-template-rows: var(--row) minmax(0, 1fr) minmax(var(--row), auto);
+  padding-inline: var(--edge);
+}
+.gallery-dialog .dialog-close {
+  grid-area: 1/1;
+  position: relative;
+  inset: auto;
+  align-self: center;
+  justify-self: end;
+}
+.gallery-bar,
+.gallery-foot {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+}
+.gallery-bar {
+  grid-area: 1/1;
+  padding-right: calc(clamp(46px, 3.55vw, 66px) + 12px);
+}
+.gallery-bar > div {
+  margin-right: auto;
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+}
+.gallery-bar > div span:first-child {
+  font: 600 clamp(24px, 2vw, 44px)/1 var(--font-display);
+  letter-spacing: -0.056em;
+}
+.gallery-bar .mono,
+.gallery-foot p {
+  color: #c6c4ce;
+}
+.gallery-bar .save-project {
+  min-width: 44px;
+}
+.gallery-stage {
+  overflow: hidden;
+  width: 100%;
+  touch-action: none;
+  cursor: zoom-in;
+  user-select: none;
+  min-height: 0;
+}
+.gallery-stage:not(.moving) > div {
+  transition: transform 0.45s var(--ease);
+}
+.gallery-stage > div,
+.gallery-stage .art {
+  width: 100%;
+  height: 100%;
+}
+.gallery-stage .art {
+  animation: shot-in 0.33s var(--ease) both;
+  pointer-events: none;
+}
+.gallery-stage img {
+  object-fit: contain;
+}
+.gallery-stage.enlarged {
+  cursor: grab;
+}
+.gallery-stage.enlarged.moving {
+  cursor: grabbing;
+}
+.gallery-foot {
+  justify-content: space-between;
+  padding-block: 18px;
+}
+.gallery-foot p {
+  max-width: 55ch;
+  font-size: clamp(15px, 1.16vw, 23px);
+}
+.gallery-foot .slider-controls {
+  flex-shrink: 0;
+}
+.gallery-foot .track i {
+  background: #a59aff;
+}
+@keyframes shot-in {
+  from {
+    opacity: 0.2;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (max-width: 740px) {
+  .gallery-dialog[open] {
+    --row: 74px;
+  }
+  .gallery-bar {
+    padding-right: 55px;
+    gap: 10px;
+  }
+  .gallery-bar > div span:first-child {
+    font-size: 21px;
+  }
+  .gallery-bar .mono,
+  .gallery-bar .save-project span {
+    display: none;
+  }
+  .gallery-foot {
+    flex-direction: column;
+    gap: 16px;
+    padding: 16px 0 26px;
+    text-align: center;
+  }
+}
+@media (max-height: 540px) {
+  .gallery-dialog[open] {
+    --row: 64px;
+  }
+  .gallery-foot {
+    flex-direction: row;
+    text-align: left;
+    gap: 16px;
+    padding-block: 8px;
+  }
+  .gallery-foot p {
+    font-size: 13px;
+  }
+}
